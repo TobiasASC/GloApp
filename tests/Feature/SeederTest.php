@@ -1,0 +1,54 @@
+<?php
+
+use App\Models\Category;
+use App\Models\User;
+use App\Models\Word;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+
+uses(RefreshDatabase::class);
+
+test('database seeder populates demo user, categories, dialects, CEFR levels, and country demonyms', function () {
+    $this->seed(DatabaseSeeder::class);
+
+    $demoUser = User::query()->where('email', 'demo@gloapp.test')->first();
+
+    expect($demoUser)->not->toBeNull()
+        ->and($demoUser->email_verified_at)->not->toBeNull()
+        ->and(Hash::check('password', $demoUser->password))->toBeTrue();
+
+    expect(Category::query()->where('type', 'topic')->count())->toBe(5)
+        ->and(Category::query()->where('type', 'dialect')->count())->toBe(5)
+        ->and(Category::query()->where('type', 'country')->count())->toBe(1);
+
+    $cefrLevels = Word::query()->whereNotNull('cefr_level')->distinct()->pluck('cefr_level')->all();
+    expect($cefrLevels)->toEqualCanonicalizing(['A1', 'A2', 'B1', 'B2', 'C1']);
+
+    $accents = Word::query()->distinct()->pluck('accent_code')->all();
+    expect($accents)->toEqualCanonicalizing(['en-US', 'en-GB', 'en-AU', 'en-IE', 'en-CA']);
+
+    $countriesCategory = Category::query()->where('slug', 'countries-demonyms')->firstOrFail();
+    $countryWords = $countriesCategory->words;
+
+    expect($countryWords)->toHaveCount(10);
+
+    foreach ($countryWords as $countryWord) {
+        expect(strlen((string) $countryWord->country_code))->toBe(2)
+            ->and($countryWord->metadata)->toHaveKeys(['demonym', 'demonym_es', 'demonym_phonetic', 'capital']);
+    }
+});
+
+test('database seeder is idempotent when executed multiple times', function () {
+    $this->seed(DatabaseSeeder::class);
+
+    $usersCount = User::query()->count();
+    $categoriesCount = Category::query()->count();
+    $wordsCount = Word::query()->count();
+
+    $this->seed(DatabaseSeeder::class);
+
+    expect(User::query()->count())->toBe($usersCount)
+        ->and(Category::query()->count())->toBe($categoriesCount)
+        ->and(Word::query()->count())->toBe($wordsCount);
+});

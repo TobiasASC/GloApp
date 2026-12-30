@@ -4,9 +4,9 @@ Memoria del proyecto entre sesiones. Máximo \~50 líneas: resume o elimina lo q
 
 ## Estado actual
 
-* Base inicial lista en `main`: Laravel 13 (`^13.17`, PHP 8.4), PostgreSQL 16 (Docker), Tailwind CSS v4, Alpine.js (`^3.17.6`), Vite 8, Pest 5, Pint y Laravel Boost.
-* Esquema MVP listo para migrar (`categories`, `words`, `user_word_interactions` y preferencias de notificación en `users`) con modelos, relaciones, factories y tests (`DatabaseSchemaTest`).
-* Pendiente correr `php artisan migrate` en Postgres, armar seeders iniciales e instalar paquetes posteriores (Breeze, `vite-plugin-pwa`, WebPush).
+* Paso 1 del MVP completo: Laravel 13 (`^13.17`, PHP 8.4), PostgreSQL 16 (Docker), Tailwind CSS v4, Alpine.js (`^3.17.6`), Vite 8, Pest 5, Pint, CI verde y Laravel Boost.
+* Migraciones aplicadas y seeders poblados en PostgreSQL (`categories`: 11, `words`: 53, usuario demo `demo@gloapp.test`), con modelos, relaciones, factories y tests (`DatabaseSchemaTest`, `SeederTest`).
+* Pendiente arrancar Paso 2 del MVP (**Inicio**) e instalar paquetes de etapas posteriores (Breeze, `vite-plugin-pwa`, WebPush).
 
 ## Decisiones (y por qué)
 
@@ -25,6 +25,6 @@ Memoria del proyecto entre sesiones. Máximo \~50 líneas: resume o elimina lo q
 
 ## Próximos pasos
 
-1. Ejecutar `php artisan migrate` contra PostgreSQL y verificar tablas en DBeaver.
-2. Armar los seeders iniciales con un lote de palabras, categorías temáticas y mazos de países/dialectos (`Mundo`).
-3. Construir la sección **Inicio** (scroll vertical con CSS Scroll Snap, audio Web Speech API y Modo Invitado).
+1. Construir el layout mobile-first con barra inferior de 4 pestañas (`Inicio`, `Temas`, `Mundo`, `Perfil`) y la sección **Inicio** (flashcards verticales con CSS Scroll Snap, audio Web Speech API, info extra, compartir y Modo Invitado).
+2. Construir la sección **Temas** (categorías `topic` y filtro por nivel CEFR).
+3. Construir la sección **Mundo** (dialectos 🇺🇸🇬🇧🇦🇺🇮🇪🇨🇦 + mazo de países y gentilicios).

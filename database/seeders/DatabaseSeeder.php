@@ -11,15 +11,28 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Ejecuta los seeders iniciales de GloApp.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $demoUser = User::query()->updateOrCreate(
+            ['email' => 'demo'],
+            [
+                'name' => 'demo',
+                'password' => 'demo',
+                'timezone' => 'America/Argentina/Buenos_Aires',
+                'notification_enabled' => false,
+                'daily_notifications' => 3,
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        if ($demoUser->email_verified_at === null) {
+            $demoUser->forceFill(['email_verified_at' => now()])->save();
+        }
+
+        $this->call([
+            CategoriesSeeder::class,
+            WordsSeeder::class,
         ]);
     }
 }
