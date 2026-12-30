@@ -6,6 +6,15 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'EB Garamond', Georgia, Cambria, 'Times New Roman', Times, serif;
+
+    --color-cream-50: #FAF7F0;
+    --color-cream-100: #F3EDE1;
+    --color-cream-200: #E6DEC9;
+    --color-ink-900: #1F1C17;
+    --color-ink-700: #4A4338;
+    --color-ink-500: #756B5C;
+    --color-olive-700: #555D45;
 }
 
 [x-cloak] {

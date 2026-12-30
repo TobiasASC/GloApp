@@ -9,18 +9,6 @@
     $metadata = $word->metadata ?? [];
     $categoryType = $category?->type ?? 'topic';
 
-    $gradientClass = match ($categoryType) {
-        'dialect' => 'from-amber-950/60 via-slate-950 to-slate-950',
-        'country' => 'from-emerald-950/60 via-slate-950 to-slate-950',
-        default => 'from-indigo-950/70 via-slate-950 to-slate-950',
-    };
-
-    $badgeAccentClass = match ($categoryType) {
-        'dialect' => 'border-amber-400/20 bg-amber-400/10 text-amber-200',
-        'country' => 'border-emerald-400/20 bg-emerald-400/10 text-emerald-200',
-        default => 'border-indigo-400/20 bg-indigo-400/10 text-indigo-200',
-    };
-
     $wordPayload = [
         'id' => $word->id,
         'term_en' => $word->term_en,
@@ -41,47 +29,23 @@
 
 <article
     data-word-card="{{ $word->id }}"
-    class="relative flex h-dvh w-full shrink-0 snap-start snap-always flex-col justify-between bg-gradient-to-b {{ $gradientClass }} px-5 pt-20 pb-24"
+    class="relative flex h-dvh w-full shrink-0 snap-start snap-always flex-col justify-between px-5 pt-20 pb-24"
 >
-    {{-- Encabezado de metadatos de la tarjeta --}}
-    <header class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2">
-            @if ($category)
-                <span class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium {{ $badgeAccentClass }}">
-                    @if ($category->icon)
-                        <span aria-hidden="true">{{ $category->icon }}</span>
-                    @endif
-                    <span>{{ $category->name }}</span>
-                </span>
-            @endif
-
-            @if ($word->cefr_level)
-                <span class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold tracking-wide text-slate-300">
-                    {{ $word->cefr_level }}
-                </span>
-            @endif
-        </div>
-
-        <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-slate-300">
-            {{ $word->accent_code }}
-        </span>
-    </header>
-
     {{-- Contenido principal de la flashcard --}}
     <div class="my-auto flex flex-col items-center py-4 text-center">
         @if (! empty($metadata['part_of_speech']))
-            <p class="mb-2 text-xs font-medium tracking-widest text-slate-400 uppercase">
+            <p class="mb-2 text-xs font-semibold tracking-widest text-ink-700 uppercase">
                 {{ $metadata['part_of_speech'] }}
             </p>
         @endif
 
-        <h1 class="max-w-full break-words text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+        <h1 class="max-w-full break-words font-serif text-5xl font-medium tracking-tight leading-[1.08] text-ink-900 sm:text-6xl">
             {{ $word->term_en }}
         </h1>
 
         <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5">
             @if ($word->phonetic)
-                <span class="font-mono text-sm text-slate-300">
+                <span class="rounded-full bg-cream-50/60 px-3 py-1 font-mono text-sm text-ink-700 backdrop-blur-sm">
                     {{ $word->phonetic }}
                 </span>
             @endif
@@ -90,9 +54,9 @@
                 type="button"
                 @click="speak(@js($word->term_en), @js($word->accent_code), 'term-{{ $word->id }}')"
                 :class="speakingKey === 'term-{{ $word->id }}'
-                    ? 'border-indigo-400/50 bg-indigo-500/25 text-indigo-200'
-                    : 'border-white/15 bg-white/10 text-slate-100 hover:bg-white/15'"
-                class="inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition"
+                    ? 'border-ink-900 bg-ink-900 text-cream-50'
+                    : 'border-ink-900/15 bg-cream-50/80 text-ink-900 hover:bg-cream-50'"
+                class="inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-xs backdrop-blur-md transition"
                 aria-label="Escuchar pronunciación de {{ $word->term_en }}"
             >
                 <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -105,21 +69,21 @@
         {{-- Significado configurable (siempre visible o tocar para revelar) --}}
         <div class="mt-7 w-full">
             <div x-show="isMeaningVisible({{ $word->id }})" x-transition.opacity.duration.150ms>
-                <p class="text-xl font-medium text-indigo-200 sm:text-2xl">
+                <p class="text-xl font-medium text-ink-900 sm:text-2xl">
                     {{ $word->translation_es }}
                 </p>
 
                 @if (! empty($metadata['demonym']))
-                    <div class="mx-auto mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-sm text-emerald-100">
-                        <span class="text-xs font-medium tracking-wide text-emerald-300 uppercase">Gentilicio:</span>
-                        <span class="font-semibold">{{ $metadata['demonym'] }}</span>
+                    <div class="mx-auto mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-emerald-900/15 bg-cream-50/80 px-4 py-2 text-sm text-ink-900 shadow-xs backdrop-blur-md">
+                        <span class="text-xs font-semibold tracking-wide text-olive-700 uppercase">Gentilicio:</span>
+                        <span class="font-serif text-base font-semibold">{{ $metadata['demonym'] }}</span>
                         @if (! empty($metadata['demonym_phonetic']))
-                            <span class="font-mono text-xs text-emerald-200/80">{{ $metadata['demonym_phonetic'] }}</span>
+                            <span class="font-mono text-xs text-ink-500">{{ $metadata['demonym_phonetic'] }}</span>
                         @endif
                         <button
                             type="button"
                             @click="speak(@js($metadata['demonym']), @js($word->accent_code), 'demonym-{{ $word->id }}')"
-                            class="inline-flex size-7 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-100 transition hover:bg-emerald-400/30"
+                            class="inline-flex size-7 items-center justify-center rounded-full bg-ink-900/10 text-ink-900 transition hover:bg-ink-900/20"
                             aria-label="Escuchar gentilicio {{ $metadata['demonym'] }}"
                         >
                             <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -134,7 +98,7 @@
                 <button
                     type="button"
                     @click="revealMeaning({{ $word->id }})"
-                    class="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-dashed border-indigo-400/40 bg-indigo-500/10 px-5 py-2.5 text-sm font-medium text-indigo-200 transition hover:bg-indigo-500/20"
+                    class="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-dashed border-ink-900/25 bg-cream-50/75 px-5 py-2.5 text-sm font-medium text-ink-900 backdrop-blur-md transition hover:bg-cream-50"
                 >
                     <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12Z" />
@@ -147,16 +111,16 @@
 
         {{-- Ejemplo en contexto --}}
         @if ($word->example_en)
-            <div class="mt-6 w-full rounded-3xl border border-white/10 bg-white/5 p-4 text-left backdrop-blur-sm">
+            <div class="mt-6 w-full rounded-3xl border border-ink-900/10 bg-cream-50/75 p-4 text-left shadow-xs backdrop-blur-md">
                 <div class="flex items-start justify-between gap-3">
-                    <p class="text-sm leading-relaxed text-slate-100">
+                    <p class="text-sm leading-relaxed font-medium text-ink-900">
                         “{{ $word->example_en }}”
                     </p>
 
                     <button
                         type="button"
                         @click="speak(@js($word->example_en), @js($word->accent_code), 'example-{{ $word->id }}')"
-                        class="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/15 hover:text-white"
+                        class="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-ink-900/10 bg-cream-50/80 text-ink-700 transition hover:bg-ink-900 hover:text-cream-50"
                         aria-label="Escuchar oración de ejemplo"
                     >
                         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -169,7 +133,7 @@
                     <p
                         x-show="isMeaningVisible({{ $word->id }})"
                         x-transition.opacity.duration.150ms
-                        class="mt-2 border-t border-white/10 pt-2 text-xs leading-relaxed text-slate-400"
+                        class="mt-2 border-t border-ink-900/10 pt-2 text-xs leading-relaxed text-ink-700"
                     >
                         {{ $word->example_es }}
                     </p>
@@ -186,9 +150,9 @@
                 @click="toggleFavorite(@js($wordPayload))"
                 :disabled="pendingFavoriteId === {{ $word->id }}"
                 :class="isFavorite({{ $word->id }})
-                    ? 'border-rose-400/40 bg-rose-500/20 text-rose-200'
-                    : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'"
-                class="flex min-h-12 items-center justify-center gap-2 rounded-2xl border px-3 py-2.5 text-xs font-medium transition disabled:opacity-60"
+                    ? 'border-rose-700/25 bg-rose-100/90 text-rose-800'
+                    : 'border-ink-900/10 bg-cream-50/80 text-ink-900 hover:bg-cream-50'"
+                class="flex min-h-12 items-center justify-center gap-2 rounded-2xl border px-3 py-2.5 text-xs font-medium shadow-xs backdrop-blur-md transition disabled:opacity-60"
                 :aria-pressed="isFavorite({{ $word->id }}).toString()"
             >
                 <svg
@@ -207,7 +171,7 @@
             <button
                 type="button"
                 @click="openInfo(@js($wordPayload))"
-                class="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs font-medium text-slate-200 transition hover:bg-white/10"
+                class="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-ink-900/10 bg-cream-50/80 px-3 py-2.5 text-xs font-medium text-ink-900 shadow-xs backdrop-blur-md transition hover:bg-cream-50"
             >
                 <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <circle cx="12" cy="12" r="9" />
@@ -219,7 +183,7 @@
             <button
                 type="button"
                 @click="shareWord(@js($wordPayload))"
-                class="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs font-medium text-slate-200 transition hover:bg-white/10"
+                class="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-ink-900/10 bg-cream-50/80 px-3 py-2.5 text-xs font-medium text-ink-900 shadow-xs backdrop-blur-md transition hover:bg-cream-50"
             >
                 <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 12a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm13.5-6a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm0 12a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0ZM7.2 10.9l9.6-4.8m-9.6 7 9.6 4.8" />
@@ -228,7 +192,7 @@
             </button>
         </div>
 
-        <div class="flex items-center gap-2 text-[11px] text-slate-500">
+        <div class="flex items-center gap-2 text-[11px] font-medium text-ink-700">
             @if ($index === 0 && $total > 1)
                 <span>Deslizá hacia arriba para la próxima</span>
                 <span aria-hidden="true">↑</span>

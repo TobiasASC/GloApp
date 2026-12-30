@@ -29,7 +29,7 @@
 
 <nav
     aria-label="Navegación principal"
-    class="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-md border-t border-white/10 bg-slate-950/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
+    class="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-md border-t border-ink-900/10 bg-cream-50/80 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
 >
     <div class="grid h-16 grid-cols-4 items-center px-2">
         @foreach ($tabs as $tab)
@@ -38,12 +38,12 @@
                 @if ($tab['active']) aria-current="page" @endif
                 @class([
                     'group relative flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1.5 text-xs font-medium transition-colors',
-                    'text-indigo-300' => $tab['active'],
-                    'text-slate-400 hover:text-slate-200' => ! $tab['active'],
+                    'text-ink-900 font-semibold' => $tab['active'],
+                    'text-ink-500 hover:text-ink-900' => ! $tab['active'],
                 ])
             >
                 @if ($tab['active'])
-                    <span class="absolute top-0 h-0.5 w-8 rounded-full bg-indigo-400" aria-hidden="true"></span>
+                    <span class="absolute top-0 h-0.5 w-8 rounded-full bg-ink-900" aria-hidden="true"></span>
                 @endif
 
                 @switch($tab['icon'])
