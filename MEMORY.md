@@ -4,9 +4,9 @@ Memoria del proyecto entre sesiones. Máximo \~50 líneas: resume o elimina lo q
 
 ## Estado actual
 
-* Paso 1 del MVP completo: Laravel 13 (`^13.17`, PHP 8.4), PostgreSQL 16 (Docker), Tailwind CSS v4, Alpine.js (`^3.17.6`), Vite 8, Pest 5, Pint, CI verde y Laravel Boost.
-* Migraciones aplicadas y seeders poblados en PostgreSQL (`categories`: 11, `words`: 53, usuario demo `demo@gloapp.test`), con modelos, relaciones, factories y tests (`DatabaseSchemaTest`, `SeederTest`).
-* Pendiente arrancar Paso 2 del MVP (**Inicio**) e instalar paquetes de etapas posteriores (Breeze, `vite-plugin-pwa`, WebPush).
+* Pasos 1 y 2 del MVP completos: Laravel 13, PostgreSQL 16 (Docker), Tailwind v4, Alpine.js, Vite 8, Pest 5, Pint y CI verde.
+* Migraciones y seeders cargados en Postgres (`categories`: 11, `words`: 53, usuario demo `demo@gloapp.test`).
+* Sección **Inicio** implementada (`HomeController`, `WordFavoriteController`, vistas ordenadas en `resources/views/`, barra inferior de 4 pestañas, scroll-snap vertical, Web Speech API por `accent_code`, modo estudio, info extra, compartir y Modo Invitado) con 18 tests pasando.
 
 ## Decisiones (y por qué)
 
@@ -25,6 +25,6 @@ Memoria del proyecto entre sesiones. Máximo \~50 líneas: resume o elimina lo q
 
 ## Próximos pasos
 
-1. Construir el layout mobile-first con barra inferior de 4 pestañas (`Inicio`, `Temas`, `Mundo`, `Perfil`) y la sección **Inicio** (flashcards verticales con CSS Scroll Snap, audio Web Speech API, info extra, compartir y Modo Invitado).
-2. Construir la sección **Temas** (categorías `topic` y filtro por nivel CEFR).
-3. Construir la sección **Mundo** (dialectos 🇺🇸🇬🇧🇦🇺🇮🇪🇨🇦 + mazo de países y gentilicios).
+1. Revisar visualmente **Inicio** en `http://gloapp.test` (ancho 360 px y escritorio).
+2. Paso 3 del MVP: construir la sección **Temas** (categorías `topic` y filtro por nivel CEFR A1–C1).
+3. Paso 4 del MVP: construir la sección **Mundo** (dialectos 🇺🇸🇬🇧🇦🇺🇮🇪🇨🇦 + mazo de países y gentilicios).

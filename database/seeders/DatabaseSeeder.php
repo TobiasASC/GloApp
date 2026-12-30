@@ -16,10 +16,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $demoUser = User::query()->updateOrCreate(
-            ['email' => 'demo'],
+            ['email' => 'demo@gloapp.test'],
             [
-                'name' => 'demo',
-                'password' => 'demo',
+                'name' => 'Usuario Demo',
+                'password' => 'password',
                 'timezone' => 'America/Argentina/Buenos_Aires',
                 'notification_enabled' => false,
                 'daily_notifications' => 3,
