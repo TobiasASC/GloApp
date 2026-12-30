@@ -4,9 +4,9 @@ Memoria del proyecto entre sesiones. Máximo \~50 líneas: resume o elimina lo q
 
 ## Estado actual
 
-* Base inicial creada en el repo: Laravel 13 (`^13.17`, PHP 8.3+), Tailwind CSS v4, Vite 8, Pest 5, Laravel Pint y Laravel Boost (`CLAUDE.md` + `.claude/skills`).
-* Configurados `docker-compose.yml` (servicio `postgres:16-alpine`), `.github/workflows/ci.yml` (PHP 8.4 + Postgres 16), `AGENTS.md` y `MEMORY.md` en la raíz.
-* Pendiente instalar paquetes del MVP (Alpine.js, Breeze, `vite-plugin-pwa`, WebPush) y definir migraciones/modelos/seeders.
+* Base inicial lista en `main`: Laravel 13 (`^13.17`, PHP 8.4), PostgreSQL 16 (Docker), Tailwind CSS v4, Alpine.js (`^3.17.6`), Vite 8, Pest 5, Pint y Laravel Boost.
+* Esquema MVP listo para migrar (`categories`, `words`, `user_word_interactions` y preferencias de notificación en `users`) con modelos, relaciones, factories y tests (`DatabaseSchemaTest`).
+* Pendiente correr `php artisan migrate` en Postgres, armar seeders iniciales e instalar paquetes posteriores (Breeze, `vite-plugin-pwa`, WebPush).
 
 ## Decisiones (y por qué)
 
@@ -15,14 +15,15 @@ Memoria del proyecto entre sesiones. Máximo \~50 líneas: resume o elimina lo q
 * **Sección `Mundo` aparte (4 pestañas en barra inferior):** Destaca el diferencial geográfico (dialectos/slang por país + países y gentilicios) desde la pantalla principal.
 * **Tabla `words` unificada con columna `JSON` (`metadata`):** Permite soportar palabras comunes, slang por país y gentilicios en una misma estructura sin columnas `NULL` innecesarias.
 * **Alcance dividido en MVP (v1) y Fase 2 (v2):** Prioriza terminar un producto funcional y desplegable antes de sumar colecciones, wallpapers e IA bajo demanda.
+* **Desarrollo híbrido (Herd + Postgres en Docker):** En Windows es mucho más rápido correr Laravel/Vite nativo en Herd y solo PostgreSQL 16 en Docker; el `Dockerfile` completo de la app se arma al cerrar el MVP/deploy.
 
 ## Aprendizajes y errores a evitar
 
 * `AGENTS.md` traía el stub de bootstrap de Laravel Boost, pero Boost ya está instalado y generó sus guías en `CLAUDE.md`.
-* La rama local es `master` mientras `.github/workflows/ci.yml` apunta a `main` (alinear antes del primer push).
+* PHP y Node/npm corren vía Laravel Herd (`~/.config/herd/bin`).
 
 ## Próximos pasos
 
-1. Verificar conexión con PostgreSQL (`docker compose up -d`) y entorno local (`.env` / `.env.example`), y evaluar si agregar Alpine.js.
-2. Diseñar y crear las migraciones y modelos del MVP (`words`, `categories`, `favorites`, preferencias de usuario y `push_subscriptions`).
-3. Armar los seeders iniciales con un lote de palabras, temas y mazos de países/dialectos.
+1. Ejecutar `php artisan migrate` contra PostgreSQL y verificar tablas en DBeaver.
+2. Armar los seeders iniciales con un lote de palabras, categorías temáticas y mazos de países/dialectos (`Mundo`).
+3. Construir la sección **Inicio** (scroll vertical con CSS Scroll Snap, audio Web Speech API y Modo Invitado).
