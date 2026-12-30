@@ -61,7 +61,7 @@ test('categories and words relate properly with nullable fields, default accent,
 
     expect($category->words)->toHaveCount(2)
         ->and($richWord->category->is($category))->toBeTrue()
-        ->and($richWord->metadata)->toBe([
+        ->and($richWord->metadata)->toEqual([
             'us_equivalent' => 'Breakfast',
             'fun_fact' => 'Muy usado en Australia y Nueva Zelanda.',
         ]);

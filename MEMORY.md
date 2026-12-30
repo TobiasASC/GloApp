@@ -21,6 +21,7 @@ Memoria del proyecto entre sesiones. Máximo \~50 líneas: resume o elimina lo q
 
 * `AGENTS.md` traía el stub de bootstrap de Laravel Boost, pero Boost ya está instalado y generó sus guías en `CLAUDE.md`.
 * PHP y Node/npm corren vía Laravel Herd (`~/.config/herd/bin`).
+* PostgreSQL `JSONB` no preserva el orden de claves (ordena por longitud y alfabéticamente): en tests sobre `metadata`, usar `toEqual()` en lugar de `toBe()`.
 
 ## Próximos pasos
 
