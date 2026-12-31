@@ -5,8 +5,8 @@ Memoria del proyecto entre sesiones. Máximo \~50 líneas: resume o elimina lo q
 ## Estado actual
 
 * Pasos 1 y 2 del MVP completos: Laravel 13, PostgreSQL 16 (Docker), Tailwind v4, Alpine.js, Vite 8, Pest 5, Pint y CI verde.
-* Migraciones y seeders cargados en Postgres (`categories`: 11, `words`: 53, usuario demo `demo@gloapp.test`).
-* Sección **Inicio** implementada (`HomeController`, `WordFavoriteController`, vistas en `resources/views/`, tema cremita con `public/images/bg-cream.jpg`, `EB Garamond` en palabras en inglés, tarjeta minimalista sin badges superiores — categoría/CEFR/acento dentro de *Info extra* —, barra inferior de 4 pestañas, scroll-snap vertical, Web Speech API, modo estudio, compartir y Modo Invitado) con 18 tests pasando.
+* Migraciones y seeders cargados en Postgres (`categories`: 11, `words`: 73 incluyendo `UkWordsSeeder` con 20 expresiones británicas extra, usuario demo `demo@gloapp.test`).
+* Sección **Inicio** implementada (`HomeController`, `WordFavoriteController`, vistas en `resources/views/`, tema cremita con `public/images/bg-cream.jpg`, `EB Garamond` en palabras en inglés, tarjeta minimalista sin badges superiores — categoría/CEFR/acento dentro de *Info extra* —, barra inferior de 4 pestañas, scroll-snap vertical, Web Speech API, modo estudio, compartir y Modo Invitado) con 19 tests pasando.
 
 ## Decisiones (y por qué)
 

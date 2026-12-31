@@ -4,10 +4,8 @@ use App\Models\Category;
 use App\Models\User;
 use App\Models\Word;
 use Database\Seeders\DatabaseSeeder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Database\Seeders\UkWordsSeeder;
 use Illuminate\Support\Facades\Hash;
-
-uses(RefreshDatabase::class);
 
 test('database seeder populates demo user, categories, dialects, CEFR levels, and country demonyms', function () {
     $this->seed(DatabaseSeeder::class);
@@ -37,6 +35,25 @@ test('database seeder populates demo user, categories, dialects, CEFR levels, an
         expect(strlen((string) $countryWord->country_code))->toBe(2)
             ->and($countryWord->metadata)->toHaveKeys(['demonym', 'demonym_es', 'demonym_phonetic', 'capital']);
     }
+});
+
+test('uk words seeder populates british english words idempotently with en-GB accent', function () {
+    $this->seed(UkWordsSeeder::class);
+
+    $ukCategory = Category::query()->where('slug', 'english-gb')->firstOrFail();
+    $ukWords = $ukCategory->words;
+
+    expect($ukWords)->toHaveCount(20);
+
+    foreach ($ukWords as $word) {
+        expect($word->country_code)->toBe('GB')
+            ->and($word->accent_code)->toBe('en-GB')
+            ->and($word->metadata)->toHaveKeys(['part_of_speech', 'us_equivalent', 'fun_fact']);
+    }
+
+    $this->seed(UkWordsSeeder::class);
+
+    expect($ukCategory->words()->count())->toBe(20);
 });
 
 test('database seeder is idempotent when executed multiple times', function () {
