@@ -2,10 +2,20 @@ import Alpine from 'alpinejs';
 
 window.Alpine = Alpine;
 
-Alpine.data('wordFeed', ({ isAuthenticated = false, initialFavorites = [], csrfToken = '' } = {}) => ({
+Alpine.data('wordFeed', ({
+    isAuthenticated = false,
+    initialFavorites = [],
+    initialWordIds = [],
+    feedUrl = '',
+    csrfToken = '',
+} = {}) => ({
     isAuthenticated,
+    feedUrl,
     csrfToken,
     favoriteIds: [...initialFavorites],
+    seenWordIds: [...initialWordIds],
+    loadingMore: false,
+    hasFeedContent: initialWordIds.length > 0,
     pendingFavoriteId: null,
     showMeaning: true,
     revealedIds: [],
@@ -24,6 +34,77 @@ Alpine.data('wordFeed', ({ isAuthenticated = false, initialFavorites = [], csrfT
             }
         } catch {
             // Si el navegador bloquea localStorage, dejamos el valor por defecto.
+        }
+    },
+
+    handleScroll() {
+        if (!this.hasFeedContent || this.loadingMore || !this.feedUrl) {
+            return;
+        }
+
+        const feed = this.$refs.feed;
+
+        if (!feed || feed.clientHeight === 0) {
+            return;
+        }
+
+        const remainingDistance = feed.scrollHeight - feed.scrollTop - feed.clientHeight;
+
+        if (remainingDistance <= feed.clientHeight * 3) {
+            this.loadMore();
+        }
+    },
+
+    async loadMore() {
+        if (this.loadingMore || !this.feedUrl || !this.$refs.feed) {
+            return;
+        }
+
+        this.loadingMore = true;
+
+        try {
+            const url = new URL(this.feedUrl, window.location.origin);
+
+            if (this.seenWordIds.length > 0) {
+                url.searchParams.set('exclude', this.seenWordIds.join(','));
+            }
+
+            const response = await fetch(url.toString(), {
+                headers: {
+                    Accept: 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error('Feed request failed');
+            }
+
+            const data = await response.json();
+
+            if (!data.html || !Array.isArray(data.word_ids) || data.word_ids.length === 0) {
+                this.hasFeedContent = false;
+                return;
+            }
+
+            this.$refs.feed.insertAdjacentHTML('beforeend', data.html);
+
+            if (data.reset_cycle) {
+                this.seenWordIds = [...data.word_ids];
+            } else {
+                this.seenWordIds = [...this.seenWordIds, ...data.word_ids];
+            }
+
+            if (Array.isArray(data.favorite_word_ids)) {
+                data.favorite_word_ids.forEach((id) => {
+                    if (!this.favoriteIds.includes(id)) {
+                        this.favoriteIds.push(id);
+                    }
+                });
+            }
+        } catch {
+            // Reintentará automáticamente en el próximo scroll si falló la red.
+        } finally {
+            this.loadingMore = false;
         }
     },
 
@@ -205,6 +286,10 @@ Alpine.data('wordFeed', ({ isAuthenticated = false, initialFavorites = [], csrfT
             top: direction * feed.clientHeight,
             behavior: 'smooth',
         });
+
+        if (direction > 0) {
+            this.handleScroll();
+        }
     },
 
     notify(message) {

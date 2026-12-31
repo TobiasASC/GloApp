@@ -1,7 +1,6 @@
 @props([
     'word',
-    'index' => 0,
-    'total' => 0,
+    'showHint' => false,
 ])
 
 @php
@@ -192,13 +191,11 @@
             </button>
         </div>
 
-        <div class="flex items-center gap-2 text-[11px] font-medium text-ink-700">
-            @if ($index === 0 && $total > 1)
+        @if ($showHint)
+            <div class="flex items-center gap-2 text-[11px] font-medium text-ink-700">
                 <span>Desliza hacia arriba para la siguiente</span>
                 <span aria-hidden="true">↑</span>
-            @else
-                <span>{{ $index + 1 }} / {{ $total }}</span>
-            @endif
-        </div>
+            </div>
+        @endif
     </footer>
 </article>

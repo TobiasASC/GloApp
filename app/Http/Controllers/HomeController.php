@@ -16,7 +16,7 @@ class HomeController extends Controller
         $words = Word::query()
             ->with('category')
             ->inRandomOrder()
-            ->limit(30)
+            ->limit(20)
             ->get();
 
         $favoriteWordIds = $request->user()

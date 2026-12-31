@@ -7,6 +7,8 @@
         x-data="wordFeed({
             isAuthenticated: @js(auth()->check()),
             initialFavorites: @js($favoriteWordIds),
+            initialWordIds: @js($words->pluck('id')->all()),
+            feedUrl: @js(route('home.feed')),
             csrfToken: @js(csrf_token()),
         })"
         @keydown.arrow-down.window.prevent="scrollStep(1)"
@@ -50,19 +52,16 @@
             </div>
         </div>
 
-        {{-- Feed vertical a pantalla completa con CSS Scroll Snap --}}
+        {{-- Feed vertical a pantalla completa con CSS Scroll Snap infinito --}}
         <section
             x-ref="feed"
+            @scroll.passive="handleScroll()"
             aria-label="Tarjetas de vocabulario"
             class="no-scrollbar h-dvh w-full snap-y snap-mandatory overflow-y-auto scroll-smooth"
         >
-            @forelse ($words as $word)
-                <x-word-card
-                    :word="$word"
-                    :index="$loop->index"
-                    :total="$words->count()"
-                />
-            @empty
+            @if ($words->isNotEmpty())
+                @include('home.partials.cards', ['words' => $words, 'showHint' => true])
+            @else
                 <div class="flex h-dvh snap-start flex-col items-center justify-center px-6 pb-20 text-center">
                     <span class="mb-4 inline-flex size-14 items-center justify-center rounded-3xl border border-ink-900/10 bg-cream-50/80 text-2xl shadow-xs backdrop-blur-md">
                         📚
@@ -71,36 +70,6 @@
                     <p class="mt-2 max-w-xs text-sm text-ink-700">
                         Ejecuta los seeders iniciales para empezar a explorar el feed de vocabulario.
                     </p>
-                </div>
-            @endforelse
-
-            @if ($words->isNotEmpty())
-                <div class="flex h-dvh snap-start snap-always flex-col items-center justify-center px-6 pb-24 text-center">
-                    <div class="w-full max-w-xs rounded-3xl border border-ink-900/10 bg-cream-50/80 p-6 shadow-sm backdrop-blur-md">
-                        <span class="mx-auto mb-4 inline-flex size-14 items-center justify-center rounded-3xl border border-ink-900/10 bg-cream-100 text-2xl">
-                            ✨
-                        </span>
-                        <h2 class="text-2xl font-semibold text-ink-900">¡Buen repaso!</h2>
-                        <p class="mt-2 text-sm leading-relaxed text-ink-700">
-                            Recorriste las {{ $words->count() }} palabras de esta tanda. Puedes mezclar otra tanda o explorar por categoría.
-                        </p>
-
-                        <div class="mt-6 flex w-full flex-col gap-2.5">
-                            <a
-                                href="{{ route('home') }}"
-                                class="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-ink-900 px-5 py-2.5 text-sm font-semibold text-cream-50 transition hover:bg-ink-700"
-                            >
-                                Mezclar otra tanda
-                            </a>
-
-                            <a
-                                href="{{ route('world.index') }}"
-                                class="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-ink-900/10 bg-cream-100 px-5 py-2.5 text-sm font-medium text-ink-900 transition hover:bg-cream-200"
-                            >
-                                Explorar Mundo
-                            </a>
-                        </div>
-                    </div>
                 </div>
             @endif
         </section>
