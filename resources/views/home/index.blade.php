@@ -69,7 +69,7 @@
                     </span>
                     <h1 class="text-xl font-semibold text-ink-900">Todavía no hay palabras cargadas</h1>
                     <p class="mt-2 max-w-xs text-sm text-ink-700">
-                        Ejecutá los seeders iniciales para empezar a explorar el feed de vocabulario.
+                        Ejecuta los seeders iniciales para empezar a explorar el feed de vocabulario.
                     </p>
                 </div>
             @endforelse
@@ -82,7 +82,7 @@
                         </span>
                         <h2 class="text-2xl font-semibold text-ink-900">¡Buen repaso!</h2>
                         <p class="mt-2 text-sm leading-relaxed text-ink-700">
-                            Recorriste las {{ $words->count() }} palabras de esta tanda. Podés mezclar otra tanda o explorar por categoría.
+                            Recorriste las {{ $words->count() }} palabras de esta tanda. Puedes mezclar otra tanda o explorar por categoría.
                         </p>
 
                         <div class="mt-6 flex w-full flex-col gap-2.5">

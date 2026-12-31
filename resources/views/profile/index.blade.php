@@ -8,7 +8,7 @@
             <p class="text-xs font-semibold tracking-widest text-olive-700 uppercase">Sección Perfil</p>
             <h1 class="mt-1 text-2xl font-semibold text-ink-900">Tu cuenta y favoritos</h1>
             <p class="mt-2 text-sm leading-relaxed text-ink-700">
-                Desde acá vas a iniciar sesión, revisar tus palabras favoritas y configurar tus notificaciones diarias.
+                Desde aquí podrás iniciar sesión, revisar tus palabras favoritas y configurar tus notificaciones diarias.
             </p>
         </header>
 

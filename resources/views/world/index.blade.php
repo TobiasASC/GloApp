@@ -8,7 +8,7 @@
             <p class="text-xs font-semibold tracking-widest text-amber-900 uppercase">Sección Mundo</p>
             <h1 class="mt-1 text-2xl font-semibold text-ink-900">Inglés por país y gentilicios</h1>
             <p class="mt-2 text-sm leading-relaxed text-ink-700">
-                Acá vas a explorar dialectos y slang de 🇺🇸 🇬🇧 🇦🇺 🇮🇪 🇨🇦 y el mazo de países con gentilicios y pronunciación.
+                Aquí podrás explorar dialectos y slang de 🇺🇸 🇬🇧 🇦🇺 🇮🇪 🇨🇦 y el mazo de países con gentilicios y pronunciación.
             </p>
         </header>
 

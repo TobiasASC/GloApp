@@ -35,11 +35,11 @@
         </div>
 
         <h2 id="guest-modal-title" class="text-lg font-semibold text-ink-900">
-            Guardá tus palabras favoritas
+            Guarda tus palabras favoritas
         </h2>
 
         <p class="mt-2 text-sm leading-relaxed text-ink-700">
-            Estás navegando en <strong>Modo Invitado</strong>. Podés explorar Inicio, Temas y Mundo libremente, pero necesitás iniciar sesión para guardar favoritos y activar notificaciones.
+            Estás navegando en <strong>Modo Invitado</strong>. Puedes explorar Inicio, Temas y Mundo libremente, pero necesitas iniciar sesión para guardar favoritos y activar notificaciones.
         </p>
 
         <div class="mt-6 flex flex-col gap-2.5">

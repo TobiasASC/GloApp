@@ -55,7 +55,7 @@ npm run build
 
 ## Convenciones
 
-* Identificadores, nombres de tablas, rutas y código en inglés. Comentarios y textos de la interfaz en español rioplatense.
+* Identificadores, nombres de tablas, rutas y código en inglés. Comentarios, traducciones y textos de la interfaz en español neutro.
 * Seguir el estilo estándar de Laravel (validado con Laravel Pint).
 * Diseño **mobile-first** (prioridad ancho de celular 360 px), barra de navegación inferior de 4 pestañas (`Inicio`, `Temas`, `Mundo`, `Perfil`) y scroll vertical a pantalla completa con `CSS Scroll Snap` (`snap-y snap-mandatory`).
 * Para acciones rápidas en tarjetas (favorito, audio, info), usar Alpine.js + `fetch()` hacia endpoints JSON internos para mantener una experiencia fluida sin recargar la página.

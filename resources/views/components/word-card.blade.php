@@ -104,7 +104,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12Z" />
                         <circle cx="12" cy="12" r="2.75" />
                     </svg>
-                    <span>Tocá para revelar el significado</span>
+                    <span>Toca para revelar el significado</span>
                 </button>
             </div>
         </div>
@@ -194,7 +194,7 @@
 
         <div class="flex items-center gap-2 text-[11px] font-medium text-ink-700">
             @if ($index === 0 && $total > 1)
-                <span>Deslizá hacia arriba para la próxima</span>
+                <span>Desliza hacia arriba para la siguiente</span>
                 <span aria-hidden="true">↑</span>
             @else
                 <span>{{ $index + 1 }} / {{ $total }}</span>

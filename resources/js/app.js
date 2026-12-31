@@ -47,7 +47,7 @@ Alpine.data('wordFeed', ({ isAuthenticated = false, initialFavorites = [], csrfT
             // Ignorar si no se puede persistir la preferencia.
         }
 
-        this.notify(this.showMeaning ? 'Significado en español visible' : 'Modo estudio: tocá para revelar');
+        this.notify(this.showMeaning ? 'Significado en español visible' : 'Modo estudio: toca para revelar');
     },
 
     isFavorite(wordId) {
@@ -96,7 +96,7 @@ Alpine.data('wordFeed', ({ isAuthenticated = false, initialFavorites = [], csrfT
                 this.notify('Quitada de Favoritos');
             }
         } catch {
-            this.notify('No pudimos actualizar tu favorito. Probá de nuevo.');
+            this.notify('No pudimos actualizar tu favorito. Inténtalo de nuevo.');
         } finally {
             this.pendingFavoriteId = null;
         }
