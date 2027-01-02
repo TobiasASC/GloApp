@@ -21,6 +21,10 @@ test('guests can view the topics page with cefr level and general topic cards in
             'Objetos',
             'Clima',
             'Lugares',
+            'Expresiones',
+            'Vida cotidiana',
+            'Trabajo y Tech',
+            'Viajes',
         ])
         ->assertSee('Navegación principal');
 });

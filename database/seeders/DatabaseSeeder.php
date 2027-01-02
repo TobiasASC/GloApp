@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             CategoriesSeeder::class,
+            TopicCategoriesSeeder::class,
             WordsSeeder::class,
             UkWordsSeeder::class,
         ]);

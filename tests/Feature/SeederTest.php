@@ -4,6 +4,7 @@ use App\Models\Category;
 use App\Models\User;
 use App\Models\Word;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\TopicCategoriesSeeder;
 use Database\Seeders\UkWordsSeeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -16,7 +17,7 @@ test('database seeder populates demo user, categories, dialects, CEFR levels, an
         ->and($demoUser->email_verified_at)->not->toBeNull()
         ->and(Hash::check('password', $demoUser->password))->toBeTrue();
 
-    expect(Category::query()->where('type', 'topic')->count())->toBe(5)
+    expect(Category::query()->where('type', 'topic')->count())->toBe(14)
         ->and(Category::query()->where('type', 'dialect')->count())->toBe(5)
         ->and(Category::query()->where('type', 'country')->count())->toBe(1);
 
@@ -54,6 +55,38 @@ test('uk words seeder populates british english words idempotently with en-GB ac
     $this->seed(UkWordsSeeder::class);
 
     expect($ukCategory->words()->count())->toBe(20);
+});
+
+test('topic categories seeder populates the 9 new topic categories idempotently', function () {
+    $this->seed(TopicCategoriesSeeder::class);
+
+    $expectedSlugs = [
+        'human-body',
+        'emotions',
+        'people',
+        'general-culture',
+        'animals',
+        'objects',
+        'weather',
+        'places',
+        'expressions',
+    ];
+
+    $seededCategories = Category::query()
+        ->whereIn('slug', $expectedSlugs)
+        ->get();
+
+    expect($seededCategories)->toHaveCount(9)
+        ->and($seededCategories->pluck('slug')->all())->toEqualCanonicalizing($expectedSlugs);
+
+    foreach ($seededCategories as $category) {
+        expect($category->type)->toBe('topic')
+            ->and($category->icon)->not->toBeEmpty();
+    }
+
+    $this->seed(TopicCategoriesSeeder::class);
+
+    expect(Category::query()->whereIn('slug', $expectedSlugs)->count())->toBe(9);
 });
 
 test('database seeder is idempotent when executed multiple times', function () {

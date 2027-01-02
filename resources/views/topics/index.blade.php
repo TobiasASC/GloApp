@@ -111,6 +111,34 @@
             'icon' => 'places',
             'icon_classes' => 'border-rose-900/15 bg-rose-900/10 text-rose-900',
         ],
+        [
+            'slug' => 'expressions',
+            'name' => 'Expresiones',
+            'description' => 'Frases hechas y modismos',
+            'icon' => 'expressions',
+            'icon_classes' => 'border-olive-700/20 bg-olive-700/10 text-olive-700',
+        ],
+        [
+            'slug' => 'daily-life',
+            'name' => 'Vida cotidiana',
+            'description' => 'Casa, compras y rutinas',
+            'icon' => 'daily-life',
+            'icon_classes' => 'border-amber-900/15 bg-amber-900/10 text-amber-900',
+        ],
+        [
+            'slug' => 'work-tech',
+            'name' => 'Trabajo y Tech',
+            'description' => 'Oficina, software y negocios',
+            'icon' => 'work-tech',
+            'icon_classes' => 'border-ink-900/15 bg-ink-900/10 text-ink-900',
+        ],
+        [
+            'slug' => 'travel',
+            'name' => 'Viajes',
+            'description' => 'Aeropuertos, hoteles y rutas',
+            'icon' => 'travel',
+            'icon_classes' => 'border-sky-900/15 bg-sky-900/10 text-sky-900',
+        ],
     ];
 @endphp
 
@@ -273,6 +301,32 @@
                                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25s6-5.1 6-10.25a6 6 0 1 0-12 0c0 5.15 6 10.25 6 10.25Z" />
                                             <circle cx="12" cy="10" r="2.25" />
+                                        </svg>
+                                        @break
+
+                                    @case('expressions')
+                                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5c4.56 0 8.25 3.13 8.25 7s-3.69 7-8.25 7a9.4 9.4 0 0 1-3.1-.52L4.5 19.5l1.35-3.2A6.53 6.53 0 0 1 3.75 11.5c0-3.87 3.69-7 8.25-7Z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 10.25h7m-7 3h4.5" />
+                                        </svg>
+                                        @break
+
+                                    @case('daily-life')
+                                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10.25h10.5v4.5a4.5 4.5 0 0 1-4.5 4.5H9.5a4.5 4.5 0 0 1-4.5-4.5v-4.5Zm10.5 1h1.75a2.25 2.25 0 0 1 0 4.5H15.5M8.25 7.5c0-1 .75-1.5.75-2.5m3.25 2.5c0-1 .75-1.5.75-2.5" />
+                                        </svg>
+                                        @break
+
+                                    @case('work-tech')
+                                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <rect x="4.5" y="5.5" width="15" height="10.5" rx="1.75" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.75 18.5h18.5M9.75 9.5 8 10.75 9.75 12m4.5-2.5L16 10.75 14.25 12" />
+                                        </svg>
+                                        @break
+
+                                    @case('travel')
+                                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.8 19.2 16 11l3.5-3.5a2.12 2.12 0 1 0-3-3L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z" />
                                         </svg>
                                         @break
                                 @endswitch

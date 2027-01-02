@@ -5,9 +5,9 @@ Memoria del proyecto entre sesiones. Máximo \~50 líneas: resume o elimina lo q
 ## Estado actual
 
 * Pasos 1 y 2 del MVP completos: Laravel 13, PostgreSQL 16 (Docker), Tailwind v4, Alpine.js, Vite 8, Pest 5, Pint y CI verde.
-* Migraciones y seeders cargados en Postgres (`categories`: 11, `words`: 73 incluyendo `UkWordsSeeder` con 20 expresiones británicas extra, usuario demo `demo@gloapp.test`).
+* Migraciones y seeders cargados en Postgres (`categories`: 20 — incluye `TopicCategoriesSeeder` con 9 categorías temáticas nuevas para las tarjetas de Temas, `words`: 73 incluyendo `UkWordsSeeder` con 20 expresiones británicas extra, usuario demo `demo@gloapp.test`).
 * Sección **Inicio** implementada (`HomeController`, `HomeFeedController`, `WordFavoriteController`, vistas en `resources/views/`, tema cremita con `public/images/bg-cream.jpg`, `EB Garamond` en palabras en inglés, tarjeta minimalista sin badges ni contador, scroll-snap vertical infinito sin corte, barra inferior de 4 pestañas, Web Speech API, modo estudio, compartir y Modo Invitado).
-* Sección **Temas** (solo frontend): vista `resources/views/topics/index.blade.php` con tarjetas de **Nivel CEFR** (A1–C2) y sección **General** (Cuerpo humano, Emociones, Personas, Cultura general, Animales, Objetos, Clima y Lugares). 22 tests pasando.
+* Sección **Temas** (solo frontend + seeders de categorías): vista `resources/views/topics/index.blade.php` con tarjetas de **Nivel CEFR** (A1–C2) y sección **General** (12 temas). 23 tests pasando.
 
 ## Decisiones (y por qué)
 
