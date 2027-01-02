@@ -2,27 +2,305 @@
 
 @section('title', 'Temas — GloApp')
 
+@php
+    $cefrLevels = [
+        [
+            'code' => 'A1',
+            'name' => 'Principiante',
+            'description' => 'Bases y expresiones esenciales',
+            'tier' => 'Básico',
+            'badge_classes' => 'border-emerald-900/15 bg-emerald-900/10 text-emerald-900',
+            'bars' => 1,
+        ],
+        [
+            'code' => 'A2',
+            'name' => 'Elemental',
+            'description' => 'Rutinas, compras y viajes',
+            'tier' => 'Básico',
+            'badge_classes' => 'border-emerald-900/15 bg-emerald-900/10 text-emerald-900',
+            'bars' => 2,
+        ],
+        [
+            'code' => 'B1',
+            'name' => 'Intermedio',
+            'description' => 'Conversación cotidiana',
+            'tier' => 'Intermedio',
+            'badge_classes' => 'border-amber-900/15 bg-amber-900/10 text-amber-900',
+            'bars' => 3,
+        ],
+        [
+            'code' => 'B2',
+            'name' => 'Intermedio alto',
+            'description' => 'Fluidez y matices naturales',
+            'tier' => 'Intermedio',
+            'badge_classes' => 'border-amber-900/15 bg-amber-900/10 text-amber-900',
+            'bars' => 4,
+        ],
+        [
+            'code' => 'C1',
+            'name' => 'Avanzado',
+            'description' => 'Precisión, tono y estilo',
+            'tier' => 'Avanzado',
+            'badge_classes' => 'border-rose-900/15 bg-rose-900/10 text-rose-900',
+            'bars' => 5,
+        ],
+        [
+            'code' => 'C2',
+            'name' => 'Maestría',
+            'description' => 'Dominio rico y sutil',
+            'tier' => 'Avanzado',
+            'badge_classes' => 'border-rose-900/15 bg-rose-900/10 text-rose-900',
+            'bars' => 6,
+        ],
+    ];
+
+    $generalTopics = [
+        [
+            'slug' => 'human-body',
+            'name' => 'Cuerpo humano',
+            'description' => 'Partes del cuerpo, sentidos y salud',
+            'icon' => 'human-body',
+            'icon_classes' => 'border-rose-900/15 bg-rose-900/10 text-rose-900',
+        ],
+        [
+            'slug' => 'emotions',
+            'name' => 'Emociones',
+            'description' => 'Sentimientos y estados de ánimo',
+            'icon' => 'emotions',
+            'icon_classes' => 'border-amber-900/15 bg-amber-900/10 text-amber-900',
+        ],
+        [
+            'slug' => 'people',
+            'name' => 'Personas',
+            'description' => 'Familia, personalidad y vínculos',
+            'icon' => 'people',
+            'icon_classes' => 'border-olive-700/20 bg-olive-700/10 text-olive-700',
+        ],
+        [
+            'slug' => 'general-culture',
+            'name' => 'Cultura general',
+            'description' => 'Arte, ciencia, historia y saber',
+            'icon' => 'general-culture',
+            'icon_classes' => 'border-ink-900/15 bg-ink-900/10 text-ink-900',
+        ],
+        [
+            'slug' => 'animals',
+            'name' => 'Animales',
+            'description' => 'Fauna, mascotas y naturaleza',
+            'icon' => 'animals',
+            'icon_classes' => 'border-emerald-900/15 bg-emerald-900/10 text-emerald-900',
+        ],
+        [
+            'slug' => 'objects',
+            'name' => 'Objetos',
+            'description' => 'Cosas cotidianas y herramientas',
+            'icon' => 'objects',
+            'icon_classes' => 'border-amber-900/15 bg-amber-900/10 text-amber-900',
+        ],
+        [
+            'slug' => 'weather',
+            'name' => 'Clima',
+            'description' => 'Tiempo, estaciones y fenómenos',
+            'icon' => 'weather',
+            'icon_classes' => 'border-sky-900/15 bg-sky-900/10 text-sky-900',
+        ],
+        [
+            'slug' => 'places',
+            'name' => 'Lugares',
+            'description' => 'Ciudad, espacios y destinos',
+            'icon' => 'places',
+            'icon_classes' => 'border-rose-900/15 bg-rose-900/10 text-rose-900',
+        ],
+    ];
+@endphp
+
 @section('content')
-    <section class="flex min-h-dvh flex-col px-5 pt-8 pb-24">
+    <div class="flex min-h-dvh flex-col px-5 pt-8 pb-24">
+        {{-- Encabezado principal --}}
         <header>
-            <p class="text-xs font-semibold tracking-widest text-olive-700 uppercase">Sección Temas</p>
-            <h1 class="mt-1 text-2xl font-semibold text-ink-900">Categorías y niveles</h1>
-            <p class="mt-2 text-sm leading-relaxed text-ink-700">
-                Aquí podrás elegir categorías temáticas y filtrar palabras por nivel CEFR (A1 a C1).
+            <p class="text-xs font-semibold tracking-widest text-olive-700 uppercase">Explorar</p>
+            <h1 class="mt-1 font-serif text-4xl font-medium tracking-tight text-ink-900">Temas</h1>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-700">
+                Elige un nivel CEFR o una categoría para enfocar tu práctica diaria.
             </p>
         </header>
 
-        <div class="mt-8 rounded-3xl border border-ink-900/10 bg-cream-50/80 p-5 shadow-xs backdrop-blur-md">
-            <p class="text-sm font-semibold text-ink-900">Próximamente en el Paso 3 del MVP</p>
-            <p class="mt-1 text-xs leading-relaxed text-ink-700">
-                Mientras tanto, puedes practicar palabras de todos los temas desde Inicio.
-            </p>
-            <a
-                href="{{ route('home') }}"
-                class="mt-4 inline-flex min-h-10 items-center justify-center rounded-2xl bg-ink-900 px-4 py-2 text-xs font-semibold text-cream-50 transition hover:bg-ink-700"
-            >
-                Volver a Inicio
-            </a>
-        </div>
-    </section>
+        {{-- Sección CEFR Level --}}
+        <section aria-labelledby="cefr-levels-heading" class="mt-7">
+            <div class="flex items-baseline justify-between gap-2">
+                <div>
+                    <h2 id="cefr-levels-heading" class="text-base font-semibold tracking-tight text-ink-900">
+                        Nivel CEFR
+                    </h2>
+                    <p class="mt-0.5 text-xs text-ink-500">Progreso de A1 a C2</p>
+                </div>
+                <span class="rounded-full border border-ink-900/10 bg-cream-50/75 px-2.5 py-0.5 text-[11px] font-medium text-ink-700 backdrop-blur-sm">
+                    {{ count($cefrLevels) }} niveles
+                </span>
+            </div>
+
+            <div class="mt-3.5 grid grid-cols-2 gap-3">
+                @foreach ($cefrLevels as $level)
+                    <button
+                        type="button"
+                        data-cefr-card="{{ $level['code'] }}"
+                        class="group flex min-h-32 flex-col justify-between rounded-3xl border border-ink-900/10 bg-cream-50/85 p-4 text-left shadow-xs backdrop-blur-md transition duration-150 hover:border-ink-900/20 hover:bg-cream-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900 active:scale-[0.98]"
+                    >
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="font-serif text-3xl leading-none font-semibold tracking-tight text-ink-900">
+                                {{ $level['code'] }}
+                            </span>
+
+                            <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold tracking-wide {{ $level['badge_classes'] }}">
+                                {{ $level['tier'] }}
+                            </span>
+                        </div>
+
+                        <div class="mt-3.5 flex-1">
+                            <p class="text-sm font-semibold leading-snug text-ink-900">
+                                {{ $level['name'] }}
+                            </p>
+                            <p class="mt-0.5 text-xs leading-snug text-ink-500">
+                                {{ $level['description'] }}
+                            </p>
+                        </div>
+
+                        {{-- Indicador visual de nivel --}}
+                        <div class="mt-3 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1" aria-hidden="true">
+                                @for ($i = 1; $i <= 6; $i++)
+                                    <span @class([
+                                        'h-1 w-2.5 rounded-full transition-colors',
+                                        'bg-ink-900/75' => $i <= $level['bars'],
+                                        'bg-ink-900/15' => $i > $level['bars'],
+                                    ])></span>
+                                @endfor
+                            </div>
+
+                            <svg
+                                class="size-4 shrink-0 text-ink-500 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-ink-900"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                aria-hidden="true"
+                            >
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6" />
+                            </svg>
+                        </div>
+                    </button>
+                @endforeach
+            </div>
+        </section>
+
+        {{-- Sección General --}}
+        <section aria-labelledby="general-topics-heading" class="mt-8">
+            <div class="flex items-baseline justify-between gap-2">
+                <div>
+                    <h2 id="general-topics-heading" class="text-base font-semibold tracking-tight text-ink-900">
+                        General
+                    </h2>
+                    <p class="mt-0.5 text-xs text-ink-500">Vocabulario esencial por categoría</p>
+                </div>
+                <span class="rounded-full border border-ink-900/10 bg-cream-50/75 px-2.5 py-0.5 text-[11px] font-medium text-ink-700 backdrop-blur-sm">
+                    {{ count($generalTopics) }} temas
+                </span>
+            </div>
+
+            <div class="mt-3.5 grid grid-cols-2 gap-3">
+                @foreach ($generalTopics as $topic)
+                    <button
+                        type="button"
+                        data-topic-card="{{ $topic['slug'] }}"
+                        class="group flex min-h-36 flex-col rounded-3xl border border-ink-900/10 bg-cream-50/85 p-4 text-left shadow-xs backdrop-blur-md transition duration-150 hover:border-ink-900/20 hover:bg-cream-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900 active:scale-[0.98]"
+                    >
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-2xl border {{ $topic['icon_classes'] }}">
+                                @switch($topic['icon'])
+                                    @case('human-body')
+                                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <circle cx="12" cy="5" r="2.25" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.5 10.25c2.2-.75 4.35-1.15 6.5-1.15s4.3.4 6.5 1.15M12 9.1v5.15m0 0-2.75 6.25M12 14.25l2.75 6.25" />
+                                        </svg>
+                                        @break
+
+                                    @case('emotions')
+                                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.75 14.5a3.75 3.75 0 0 0 6.5 0" />
+                                            <circle cx="9.25" cy="10" r="1" fill="currentColor" stroke="none" />
+                                            <circle cx="14.75" cy="10" r="1" fill="currentColor" stroke="none" />
+                                        </svg>
+                                        @break
+
+                                    @case('people')
+                                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <circle cx="9.5" cy="7.5" r="3" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 19.25a6 6 0 0 1 12 0M15.5 5.25a2.5 2.5 0 1 1 0 5M16.25 13.75c2.35.35 4.25 2.25 4.25 5.5" />
+                                        </svg>
+                                        @break
+
+                                    @case('general-culture')
+                                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.25c-1.85-1.2-4.35-1.65-7-1.25v12.5c2.65-.4 5.15.05 7 1.25m0-12.5c1.85-1.2 4.35-1.65 7-1.25v12.5c-2.65-.4-5.15.05-7 1.25m0-12.5v12.5" />
+                                        </svg>
+                                        @break
+
+                                    @case('animals')
+                                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <circle cx="6.5" cy="11.5" r="1.5" />
+                                            <circle cx="10" cy="8.25" r="1.5" />
+                                            <circle cx="14" cy="8.25" r="1.5" />
+                                            <circle cx="17.5" cy="11.5" r="1.5" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 16.5c0-1.9 1.7-3.5 3.75-3.5s3.75 1.6 3.75 3.5c0 1.45-1.05 2.25-2.3 2.25-.65 0-1.05-.25-1.45-.25s-.8.25-1.45.25c-1.25 0-2.3-.8-2.3-2.25Z" />
+                                        </svg>
+                                        @break
+
+                                    @case('objects')
+                                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 7.5-7.5-4-7.5 4m15 0-7.5 4m7.5-4v9l-7.5 4m-7.5-13 7.5 4m-7.5-4v9l7.5 4m0-9v9" />
+                                        </svg>
+                                        @break
+
+                                    @case('weather')
+                                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.8 7.5a2.75 2.75 0 0 1 5.05 2.45M16.25 4.25v-1M19.25 5.5l.7-.7M20.5 8.5h1" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 19h8.75a3 3 0 0 0 .45-5.97 4.25 4.25 0 0 0-8.18-.95A3.5 3.5 0 0 0 6.5 19Z" />
+                                        </svg>
+                                        @break
+
+                                    @case('places')
+                                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25s6-5.1 6-10.25a6 6 0 1 0-12 0c0 5.15 6 10.25 6 10.25Z" />
+                                            <circle cx="12" cy="10" r="2.25" />
+                                        </svg>
+                                        @break
+                                @endswitch
+                            </span>
+
+                            <svg
+                                class="mt-1 size-4 shrink-0 text-ink-500 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-ink-900"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                aria-hidden="true"
+                            >
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6" />
+                            </svg>
+                        </div>
+
+                        <div class="mt-4">
+                            <p class="text-sm font-semibold leading-snug text-ink-900">
+                                {{ $topic['name'] }}
+                            </p>
+                            <p class="mt-0.5 text-xs leading-snug text-ink-500">
+                                {{ $topic['description'] }}
+                            </p>
+                        </div>
+                    </button>
+                @endforeach
+            </div>
+        </section>
+    </div>
 @endsection

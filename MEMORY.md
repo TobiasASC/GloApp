@@ -6,7 +6,8 @@ Memoria del proyecto entre sesiones. Máximo \~50 líneas: resume o elimina lo q
 
 * Pasos 1 y 2 del MVP completos: Laravel 13, PostgreSQL 16 (Docker), Tailwind v4, Alpine.js, Vite 8, Pest 5, Pint y CI verde.
 * Migraciones y seeders cargados en Postgres (`categories`: 11, `words`: 73 incluyendo `UkWordsSeeder` con 20 expresiones británicas extra, usuario demo `demo@gloapp.test`).
-* Sección **Inicio** implementada (`HomeController`, `HomeFeedController`, `WordFavoriteController`, vistas en `resources/views/`, tema cremita con `public/images/bg-cream.jpg`, `EB Garamond` en palabras en inglés, tarjeta minimalista sin badges ni contador, scroll-snap vertical infinito sin corte, barra inferior de 4 pestañas, Web Speech API, modo estudio, compartir y Modo Invitado) con 21 tests pasando.
+* Sección **Inicio** implementada (`HomeController`, `HomeFeedController`, `WordFavoriteController`, vistas en `resources/views/`, tema cremita con `public/images/bg-cream.jpg`, `EB Garamond` en palabras en inglés, tarjeta minimalista sin badges ni contador, scroll-snap vertical infinito sin corte, barra inferior de 4 pestañas, Web Speech API, modo estudio, compartir y Modo Invitado).
+* Sección **Temas** (solo frontend): vista `resources/views/topics/index.blade.php` con tarjetas de **Nivel CEFR** (A1–C2) y sección **General** (Cuerpo humano, Emociones, Personas, Cultura general, Animales, Objetos, Clima y Lugares). 22 tests pasando.
 
 ## Decisiones (y por qué)
 
@@ -26,5 +27,5 @@ Memoria del proyecto entre sesiones. Máximo \~50 líneas: resume o elimina lo q
 ## Próximos pasos
 
 1. Revisar visualmente **Inicio** en `http://gloapp.test` (ancho 360 px y escritorio).
-2. Paso 3 del MVP: construir la sección **Temas** (categorías `topic` y filtro por nivel CEFR A1–C1).
+2. Paso 3 del MVP: conectar la lógica backend de **Temas** (rutas/controlador para filtrar flashcards por nivel CEFR A1–C2 y categorías generales/temáticas).
 3. Paso 4 del MVP: construir la sección **Mundo** (dialectos 🇺🇸🇬🇧🇦🇺🇮🇪🇨🇦 + mazo de países y gentilicios).

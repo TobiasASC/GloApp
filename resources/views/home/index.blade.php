@@ -16,13 +16,10 @@
         class="relative h-dvh w-full overflow-hidden"
     >
         {{-- Barra superior flotante --}}
-        <div class="pointer-events-none fixed inset-x-0 top-0 z-20 mx-auto flex w-full max-w-md items-center justify-between gap-2 px-4 pt-3 pb-2">
-            <div class="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-ink-900/10 bg-cream-50/80 px-3.5 py-1.5 shadow-xs backdrop-blur-md">
-                <span class="size-2 rounded-full bg-olive-700" aria-hidden="true"></span>
-                <span class="text-sm font-semibold tracking-tight text-ink-900">GloApp</span>
-            </div>
+        <div class="pointer-events-none fixed inset-x-0 top-0 z-20 mx-auto flex w-full max-w-md justify-between gap-2 px-4 pt-3 pb-2">
 
-            <div class="pointer-events-auto flex items-center gap-2">
+
+            <div class="pointer-events-auto flex items-right gap-2">
                 <button
                     type="button"
                     @click="toggleMeaningMode()"
