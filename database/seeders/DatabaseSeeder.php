@@ -35,6 +35,7 @@ class DatabaseSeeder extends Seeder
             TopicCategoriesSeeder::class,
             WordsSeeder::class,
             UkWordsSeeder::class,
+            HumanBodyWordsSeeder::class,
         ]);
     }
 }

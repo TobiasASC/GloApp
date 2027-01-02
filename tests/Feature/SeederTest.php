@@ -4,6 +4,7 @@ use App\Models\Category;
 use App\Models\User;
 use App\Models\Word;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\HumanBodyWordsSeeder;
 use Database\Seeders\TopicCategoriesSeeder;
 use Database\Seeders\UkWordsSeeder;
 use Illuminate\Support\Facades\Hash;
@@ -22,7 +23,7 @@ test('database seeder populates demo user, categories, dialects, CEFR levels, an
         ->and(Category::query()->where('type', 'country')->count())->toBe(1);
 
     $cefrLevels = Word::query()->whereNotNull('cefr_level')->distinct()->pluck('cefr_level')->all();
-    expect($cefrLevels)->toEqualCanonicalizing(['A1', 'A2', 'B1', 'B2', 'C1']);
+    expect($cefrLevels)->toEqualCanonicalizing(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
 
     $accents = Word::query()->distinct()->pluck('accent_code')->all();
     expect($accents)->toEqualCanonicalizing(['en-US', 'en-GB', 'en-AU', 'en-IE', 'en-CA']);
@@ -87,6 +88,31 @@ test('topic categories seeder populates the 9 new topic categories idempotently'
     $this->seed(TopicCategoriesSeeder::class);
 
     expect(Category::query()->whereIn('slug', $expectedSlugs)->count())->toBe(9);
+});
+
+test('human body words seeder populates 50 words across A1-C2 idempotently', function () {
+    $this->seed(HumanBodyWordsSeeder::class);
+
+    $humanBodyCategory = Category::query()->where('slug', 'human-body')->firstOrFail();
+    $words = $humanBodyCategory->words;
+
+    expect($words)->toHaveCount(50)
+        ->and($words->pluck('cefr_level')->unique()->values()->all())
+        ->toEqualCanonicalizing(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+        ->and($words->pluck('term_en')->all())
+        ->toContain('Head', 'Eye', 'Nose', 'Eyebrow', 'Mouth', 'Tooth', 'Neck', 'Arm', 'Hand', 'Finger', 'Vein', 'Nail', 'Foot', 'Leg', 'Nape', 'Dexterity');
+
+    foreach ($words as $word) {
+        expect($word->accent_code)->toBe('en-US')
+            ->and($word->phonetic)->not->toBeEmpty()
+            ->and($word->example_en)->not->toBeEmpty()
+            ->and($word->example_es)->not->toBeEmpty()
+            ->and($word->metadata)->toHaveKeys(['part_of_speech', 'fun_fact']);
+    }
+
+    $this->seed(HumanBodyWordsSeeder::class);
+
+    expect($humanBodyCategory->words()->count())->toBe(50);
 });
 
 test('database seeder is idempotent when executed multiple times', function () {
