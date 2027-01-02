@@ -4,6 +4,7 @@ use App\Models\Category;
 use App\Models\User;
 use App\Models\Word;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\EmotionsWordsSeeder;
 use Database\Seeders\HumanBodyWordsSeeder;
 use Database\Seeders\TopicCategoriesSeeder;
 use Database\Seeders\UkWordsSeeder;
@@ -113,6 +114,31 @@ test('human body words seeder populates 50 words across A1-C2 idempotently', fun
     $this->seed(HumanBodyWordsSeeder::class);
 
     expect($humanBodyCategory->words()->count())->toBe(50);
+});
+
+test('emotions words seeder populates 50 words across A1-C2 idempotently', function () {
+    $this->seed(EmotionsWordsSeeder::class);
+
+    $emotionsCategory = Category::query()->where('slug', 'emotions')->firstOrFail();
+    $words = $emotionsCategory->words;
+
+    expect($words)->toHaveCount(50)
+        ->and($words->pluck('cefr_level')->unique()->values()->all())
+        ->toEqualCanonicalizing(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+        ->and($words->pluck('term_en')->all())
+        ->toContain('Happy', 'Sad', 'Angry', 'Anxious', 'Embarrassed', 'Furious', 'Bittersweet', 'Wistful', 'Despondent', 'Jubilant');
+
+    foreach ($words as $word) {
+        expect($word->accent_code)->toBe('en-US')
+            ->and($word->phonetic)->not->toBeEmpty()
+            ->and($word->example_en)->not->toBeEmpty()
+            ->and($word->example_es)->not->toBeEmpty()
+            ->and($word->metadata)->toHaveKeys(['part_of_speech', 'fun_fact']);
+    }
+
+    $this->seed(EmotionsWordsSeeder::class);
+
+    expect($emotionsCategory->words()->count())->toBe(50);
 });
 
 test('database seeder is idempotent when executed multiple times', function () {
